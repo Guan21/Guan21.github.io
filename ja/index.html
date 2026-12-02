@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>管 清陽 | AIエージェント基盤・テックリード</title>
+  <meta name="description" content="AWS、フルスタック開発、AIエージェント基盤、運用統制、技術リードを軸とした管清陽のポートフォリオ。">
+  <meta name="theme-color" content="#10100f">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="管 清陽 | AIエージェント基盤・テックリード">
+  <meta property="og:description" content="業務要件から設計・実装・運用統制まで、信頼できるAI基盤づくりを推進。">
+  <meta property="og:image" content="https://guan21.github.io/assets/hero.png">
+  <link rel="alternate" hreflang="en" href="https://guan21.github.io/">
+  <link rel="alternate" hreflang="ja" href="https://guan21.github.io/ja/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="ページ先頭へ"><span class="brand-mark" aria-hidden="true">G</span><span>管 清陽</span></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="#platform">業務実績</a><a href="#experience">職務経歴</a><a href="#flagship">DevCrew</a><a href="#registry">検証記録</a><a href="#contact">お問い合わせ</a>
+    </nav>
+    <a href="../index.html" lang="en" hreflang="en" class="btn secondary">EN</a>
+  </header>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">AIエージェント基盤 / テックリード</p>
+        <h1>管 清陽</h1>
+        <p class="hero-statement">企業のAI活用を、信頼できる運用と実際の業務改善につなげる。</p>
+        <p class="lede">AWSを中心としたクラウドアーキテクチャ、フルスタック開発、技術リードの経験を基盤に、企業内AIエージェント基盤の設計・構築を推進しています。業務要件の整理から設計・実装・品質検証まで、セキュリティ、運用統制、可観測性を重視したシステムづくりに取り組んでいます。</p>
+        <p class="concept">日本を拠点に、AI Architect、AI Platform Lead、Forward Deployed Engineer（FDE）など、技術と業務をつなぐ領域を志向しています。</p>
+        <div class="hero-actions" aria-label="主要リンク">
+          <a class="btn primary" href="#platform">主な業務実績</a>
+          <a class="btn secondary" href="#flagship">個人開発 DevCrew</a>
+          <a class="btn secondary" href="#experience">職務経歴</a>
+          <a class="btn secondary" href="https://github.com/Guan21" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+      <figure class="hero-media"><img src="../assets/hero.png" alt="ノートと、検証記録やノードのつながりを表示したノートPC"><figcaption>作業を把握し、証拠を確認し、人が判断できる仕組みへ。</figcaption></figure>
+    </section>
+
+    <section class="section intro" id="proof">
+      <div class="section-head"><p class="section-no">01</p><h2>実績・資格の概要</h2><p>公開可能な個人開発の実装記録と、企業向けシステム開発の経験。</p></div>
+      <div class="stats-grid">
+        <article><strong>8件のPR</strong><span>公開<a href="https://github.com/Guan21/cc-orca/tree/company-work" target="_blank" rel="noreferrer">cc-orca fork</a>の<code>company-work</code>ブランチにマージされた代表的な実装記録</span></article>
+        <article><strong>71 &rarr; 0</strong><span><a href="https://github.com/Guan21/cc-orca/pull/95" target="_blank" rel="noreferrer">PR #95</a>で禁止エンドポイントの静的検出ベースラインを解消。通信件数ではなくコード上の検出項目数。</span></article>
+        <article><strong>AWS認定 3資格</strong><span>Solutions Architect Professional、DevOps Engineer Professional、Security Specialty（主な保有資格）</span></article>
+        <article><strong>8年以上</strong><span>日本での企業向けWebシステム、クラウド活用、業務自動化、AI駆動開発支援の経験</span></article>
+      </div>
+      <p class="proof-note">公開PRの集計は2026年10月26日時点。上流のOrca本体ではなく自身のforkへのマージ実績です。テストや受入検証には個別の対象範囲があり、PRのマージのみで本番利用可能とは判断しません。</p>
+    </section>
+
+    <section class="section method" id="platform">
+      <div class="section-head"><p class="section-no">02</p><h2>主な業務実績</h2><p>企業内AI基盤の構築、開発ワークフローの自動化、技術リード。顧客情報、内部構成、利用規模、業務上の定量値は非公開としています。</p></div>
+      <div class="case-list">
+        <article class="case-card">
+          <p class="tag">業務実績 / 匿名化</p><h3>Amazon Bedrockを活用した企業内AIエージェント基盤</h3>
+          <dl>
+            <div><dt>課題</dt><dd>生成AIを安全に活用するため、モデルへのアクセス、セッション、利用状況、権限および運用統制を管理できる基盤が必要。</dd></div>
+            <div><dt>担当</dt><dd>基盤の設計・構築を主導し、技術課題の整理、設計レビュー、品質管理、統制関連機能の開発を推進。</dd></div>
+            <div><dt>設計方針</dt><dd>モデルアクセスの制御、プロキシ、セッション管理、危険操作検知、利用量監視、運用状況の可視化を重視。開発者の利便性と統制の両立を図る。</dd></div>
+            <div><dt>公開範囲</dt><dd>具体的な構成・検証記録・担当範囲は開示可能な場合に限り説明。OpenTelemetry等の検証項目と本番運用済み機能は区別する。</dd></div>
+          </dl>
+        </article>
+        <article class="case-card">
+          <p class="tag">業務実績 / 匿名化</p><h3>既存の開発ワークフローへのAI組み込み</h3>
+          <dl>
+            <div><dt>課題</dt><dd>チケット振り分け、コード変更準備、ドキュメント更新、進捗報告などの日次業務が手作業中心。</dd></div>
+            <div><dt>対応</dt><dd>AI開発支援ツールとチケット管理、ソース管理、ドキュメント、コミュニケーション基盤を連携。不可逆な操作の前には人による承認を残す。</dd></div>
+            <div><dt>設計方針</dt><dd>LLM出力の検証、冪等性を考慮した処理、リトライ、ログ・アラートによる異常検知。</dd></div>
+            <div><dt>成果</dt><dd>対象ワークフローの手作業を削減。具体的な測定結果は非公開。</dd></div>
+          </dl>
+        </article>
+        <article class="case-card">
+          <p class="tag">技術リード / 開発推進</p><h3>業務要件を実行可能な開発計画へ落とし込む</h3>
+          <dl>
+            <div><dt>経験</dt><dd>要件定義、基本・詳細設計、API・画面・DBの実装、テスト、インフラ構築、運用保守まで一貫した開発経験。</dd></div>
+            <div><dt>推進</dt><dd>テックリード兼スクラムマスターとして、技術課題の整理、PBI分割・見積もり、スプリント運営、設計レビュー、品質管理を担当。</dd></div>
+            <div><dt>導入支援</dt><dd>開発支援ツールのデモ検証、問い合わせ対応、チーム展開準備を通じて技術検証と現場の活用をつなぐ。</dd></div>
+            <div><dt>今後の志向</dt><dd>顧客との課題整理、技術提案、関係者との合意形成、導入・定着支援まで担う領域へ経験を広げたい。</dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="flagship">
+      <div class="section-head"><p class="section-no">03</p><h2>DevCrew — AI開発のEngineering Control Plane</h2><p>AIエージェントが何を変更し、どの証拠で確認でき、何が未確認なのかを把握するための個人開発。</p></div>
+      <article class="case-card featured-case">
+        <div class="case-title-row"><div><p class="tag">公開fork / 代表的なマージ済み実装</p><h3>レビュー担当者が根拠に基づいて判断できる開発環境</h3></div><a class="btn secondary" href="https://github.com/Guan21/cc-orca/tree/company-work" target="_blank" rel="noreferrer">開発ブランチ</a></div>
+        <dl>
+          <div><dt>課題</dt><dd>AI生成コードの変更内容、リスク、検証の十分性を、限られた技術・セキュリティ支援のもとでも判断できる仕組みが必要。</dd></div>
+          <div><dt>担当範囲</dt><dd><a href="https://github.com/stablyai/orca" target="_blank" rel="noreferrer">stablyai/orca</a>を基盤とした自身のforkで、Activity Graph、Project Map、Change Impact、企業向け外部通信制御、実行証拠モデル等を開発。</dd></div>
+          <div><dt>設計</dt><dd>DevCrewはプロジェクトの証拠を観測し、レビューや連携を支援。実行主体は既存のHarnessやAgent。評価結果の証拠化にはpromptfooの活用を検討。観測事実、Agentの主張、推論、未確認状態を区別する。</dd></div>
+          <div><dt>実装例</dt><dd>PR #127でCorporate Settingsの暗黙的なfavicon通信とリクエスト観測を修正。PR #149でGitHubのプロジェクト事実を扱うオフライン契約、正負のテストケース、取得不能状態、リポジトリの紐付け検証を追加。</dd></div>
+          <div><dt>検証</dt><dd>PR #149ではオフライン契約の対象テスト84件が成功。PR #127では回帰テスト・パッケージ検証を記録した一方、当時のWindowsインストール版再検証は未実施。PR #95の静的検出項目71件を解消。各結果は対応するPRの検証範囲に限定。</dd></div>
+          <div><dt>検証範囲</dt><dd>以下8件はforkの<code>company-work</code>にマージ済み。実データ連携、ネイティブ受入検証、V2連携は別途検証対象。オフラインテストやCI結果だけではインストール版の受入完了や完全な通信遮断を証明しない。</dd></div>
+        </dl>
+        <ul class="evidence-links" aria-label="DevCrewの実装記録">
+          <li><a href="https://github.com/Guan21/cc-orca/pull/98" target="_blank" rel="noreferrer">#98 Activity Graph v1</a></li>
+          <li><a href="https://github.com/Guan21/cc-orca/pull/114" target="_blank" rel="noreferrer">#114 Project Map</a></li>
+          <li><a href="https://github.com/Guan21/cc-orca/pull/118" target="_blank" rel="noreferrer">#118 Change Impact</a></li>
+          <li><a href="https://github.com/Guan21/cc-orca/pull/94" target="_blank" rel="noreferrer">#94 Forbidden Endpoint Scanner</a></li>
+          <li><a href="https://github.com/Guan21/cc-orca/pull/95" target="_blank" rel="noreferrer">#95 Corporate Egress Remediation</a></li>
+          <li><a href="https://github.com/Guan21/cc-orca/pull/96" target="_blank" rel="noreferrer">#96 Runtime Egress Tests</a></li>
+          <li><a href="https://github.com/Guan21/cc-orca/pull/127" target="_blank" rel="noreferrer">#127 Favicon &amp; Observer Fix</a></li>
+          <li><a href="https://github.com/Guan21/cc-orca/pull/149" target="_blank" rel="noreferrer">#149 Factual Evidence Contract</a></li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="section" id="focus">
+      <div class="section-head"><p class="section-no">04</p><h2>現在の技術テーマ</h2><p>AIの能力を、明確な権限、検証可能な証拠、人が説明できるリリース判断につなげる。</p></div>
+      <dl class="focus-list">
+        <div><dt>アーキテクチャ</dt><dd><h3>Control Planeと実行基盤の責務を分離</h3><p>DevCrew、Harness、Agent、評価ツールの役割分担を設計。観測、診断、提案、承認、連携、検証をV2の方向性として整理。</p><a href="https://github.com/Guan21/cc-orca/issues/185" target="_blank" rel="noreferrer">V2設計 #185（公開設計記録）</a></dd></div>
+        <div><dt>セキュリティ</dt><dd><h3>Identity・Scope・有効期間に基づく権限管理</h3><p>信頼できるID、明示的な付与・失効、プロジェクト切替時の分離、古い非同期結果の拒否を設計・検証。</p><a href="https://github.com/Guan21/cc-orca/issues/176" target="_blank" rel="noreferrer">権限失効 #176</a> / <a href="https://github.com/Guan21/cc-orca/issues/178" target="_blank" rel="noreferrer">認証情報の境界 #178</a></dd></div>
+        <div><dt>品質・リリース</dt><dd><h3>証拠に基づくGo / No-Go判断</h3><p>CI、パッケージ検証、Windows/macOSインストール版の受入確認を分け、対象リビジョン、検証範囲、未実施・阻害要因を明示。</p><a href="https://github.com/Guan21/cc-orca/pull/127" target="_blank" rel="noreferrer">検証記録 #127</a> / <a href="https://github.com/Guan21/cc-orca/issues/184" target="_blank" rel="noreferrer">クロスプラットフォーム検証 #184</a></dd></div>
+        <div><dt>モデル理解</dt><dd><h3>モデル学習手法と評価の理解</h3><p>蒸留と量子化、教師データ、評価基準、データ品質、ハードウェア制約を学習・検証中。完成した学習成果や本番モデルの開発実績ではありません。</p><span class="focus-status">学習・実験段階</span></dd></div>
+        <div><dt>プロダクト判断</dt><dd><h3>AI生成コードのレビューを支援</h3><p>リスクの可視化、根拠へのリンク、次の検証行動の提示。設計記録やL1–L4のレビューフレームワークを整理。</p><a href="https://github.com/Guan21/cc-orca/issues/195" target="_blank" rel="noreferrer">promptfoo評価PoC #195（計画）</a></dd></div>
+      </dl>
+    </section>
+
+    <section class="section article-section" id="application">
+      <div class="section-head"><p class="section-no">05</p><h2>今後の公開実証：AIアプリケーションと業務連携</h2><p>業務でのワークフロー改善経験に加え、再現可能な公開アプリケーションの実証を進めています。</p></div>
+      <div class="case-list"><article class="case-card"><p class="tag">個人開発 / 検証中</p><h3>AI基盤から業務ワークフローへ</h3><dl>
+        <div><dt>対象</dt><dd>RAG、Tool Calling、Agentオーケストレーション、Evaluation、人による承認、業務システム連携。</dd></div>
+        <div><dt>候補</dt><dd>PMO業務支援のMyAgent、プロバイダー抽象化・プロンプト支援のchat_prompt_tool。公開可能なデモや資料を準備するまでは非公開の候補として扱う。</dd></div>
+        <div><dt>今後の検証</dt><dd>入力から検索・ツール呼び出し、生成結果、評価基準、失敗時の処理、テスト証拠までを備えた小規模な公開実証。本番品質の達成は未確認。</dd></div>
+      </dl></article></div>
+    </section>
+
+    <section class="section thinking" id="registry">
+      <div class="section-head"><p class="section-no">06</p><h2>実装・検証記録</h2><p>コード、設計、テスト、受入範囲を確認するための公開記録。</p></div>
+      <div class="registry-grid">
+        <article><span class="status-pill">公開</span><h3>コード・PR</h3><p>公開forkのcompany-workにマージされた変更と議論。</p><a href="https://github.com/Guan21/cc-orca/pulls?q=is%3Apr+is%3Amerged+base%3Acompany-work" target="_blank" rel="noreferrer">マージ済みPR</a></article>
+        <article><span class="status-pill">実装済み契約</span><h3>証拠モデル</h3><p>PR #149のオフライン事実モデル、否定系テスト、古い状態や取得不能状態、実連携前の条件。</p><a href="https://github.com/Guan21/cc-orca/pull/149" target="_blank" rel="noreferrer">契約・テストを確認</a></article>
+        <article><span class="status-pill">受入記録</span><h3>リリース判断</h3><p>PR #127でコード・パッケージ検証とWindowsインストール版の未確認範囲を記録。</p><a href="https://github.com/Guan21/cc-orca/pull/127" target="_blank" rel="noreferrer">検証範囲を確認</a></article>
+        <article><span class="status-pill">PoC計画</span><h3>Evaluation Pipeline</h3><p>promptfooによる合成データのCIスモークテストを起点とし、モデルの正しさの評価と証拠アダプターは別工程。</p><a href="https://github.com/Guan21/cc-orca/issues/195" target="_blank" rel="noreferrer">評価計画を確認</a></article>
+      </div>
+    </section>
+
+    <section class="section" id="supporting">
+      <div class="section-head"><p class="section-no">07</p><h2>その他の開発・技術発信</h2><p>AIエージェントの理解、業務支援ツール、技術文書の取り組み。</p></div>
+      <div class="support-grid">
+        <article><p class="tag">公開 / 技術文書</p><h3>Claude Codeアーキテクチャ解説</h3><p>ツールインターフェース、コンテキスト圧縮、タスク抽象化、権限、MCP等をエージェントのオーケストレーションとして整理した日本語資料。</p><a href="https://github.com/Guan21/claude-code-ja-architecture-series" target="_blank" rel="noreferrer">リポジトリ</a></article>
+        <article><p class="tag">公開 / AIワークフロー</p><h3>QiitaAIDemo</h3><p>作業ログからQiita向けMarkdownを生成するWeb UI。プロバイダー選択、構造化出力、スキーマ、サンプル、Docker対応、成果物出力。</p><a href="https://github.com/Guan21/QiitaAIDemo" target="_blank" rel="noreferrer">リポジトリ</a></article>
+        <article><p class="tag">非公開 / デモ候補</p><h3>AIアプリケーション候補</h3><p>MyAgent、chat_prompt_toolは匿名化した資料やテスト、デモを整備してから公開実績として扱う。</p><span class="project-meta">MyAgent / chat_prompt_tool</span></article>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="section-head"><p class="section-no">08</p><h2>職務経歴</h2><p>企業向けフルスタック開発から、クラウド技術活用、AI基盤設計・統制、技術リードへ。</p></div>
+      <ol class="timeline">
+        <li><time>2026</time><div><h3>AI基盤テックリード / スクラムマスター</h3><p>企業内AIエージェント基盤の設計・開発、運用統制、可視化、技術課題整理、スプリント運営、品質管理。業務外ではDevCrewを開発。</p></div></li>
+        <li><time>2025–2026</time><div><h3>AI駆動開発・業務自動化</h3><p>LLM活用、AI AgentのPoC、開発ワークフロー自動化、レビュー支援、AIガバナンス検証、開発支援ツールの導入準備。</p></div></li>
+        <li><time>2023–2024</time><div><h3>クラウド人材育成・新技術検証</h3><p>クラウド学習・認定資料、技術共有、コミュニティ運用の自動化、IaC、Web3/DAO・Layer2の技術検証。</p></div></li>
+        <li><time>2018–2022</time><div><h3>企業向けWebシステム開発</h3><p>ISP/MVNO・ケーブルテレビ関連システムの要件定義から開発、テスト、インフラ構築、保守運用まで担当。サブテックリードとして進捗・品質管理、技術指導にも従事。</p></div></li>
+      </ol>
+      <p class="proof-note">修士号取得 / 日本語能力試験（JLPT）N1 / AWS SAP・DOP・SCS</p>
+    </section>
+
+    <section class="section roadmap" id="skills">
+      <div class="section-head"><p class="section-no">09</p><h2>専門領域・技術スキル</h2><p>設計、実装、運用統制、開発推進を支える6つの領域。</p></div>
+      <div class="roadmap-grid">
+        <article><span>AI</span><h3>Agent Control Plane</h3><p>Agent Harness、プロジェクト事実、レビュー支援、実行責務の分離、証拠に基づく人の判断。</p></article>
+        <article><span>Cloud</span><h3>AIプラットフォーム</h3><p>Amazon Bedrock、プロキシ設計、セッション管理、利用量監視、MCP、Context Engineering。</p></article>
+        <article><span>QA</span><h3>運用統制・品質検証</h3><p>権限・ポリシー、失効、監査証跡、可観測性、否定系テスト、Evaluation、Go / No-Go判断。</p></article>
+        <article><span>Full Stack</span><h3>クラウド・アプリケーション</h3><p>AWS、API、DB、Python、Node.js、Java、TypeScript。設計から運用までのWeb開発。</p></article>
+        <article><span>Lead</span><h3>技術リーダーシップ</h3><p>要件定義、PBI分割・見積もり、技術レビュー、Scrum運営、ツールの導入準備。</p></article>
+        <article><span>Delivery</span><h3>業務課題と技術の接続</h3><p>要件整理から設計・実装へつなぐ。今後は顧客課題の発見、技術提案、合意形成、導入支援にも領域を広げる。</p></article>
+      </div>
+    </section>
+    <section class="contact" id="contact">
+      <p class="section-no">10</p><h2>お問い合わせ</h2><p>AI Architect、AI Platform Lead、FDEなど、日本を拠点とするグローバルな開発組織で、信頼できるAI活用と技術・業務の橋渡しに取り組みたいと考えています。</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="https://www.linkedin.com/in/kannseiyou/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a class="btn primary" href="https://github.com/Guan21" target="_blank" rel="noreferrer">GitHub</a>
+        <a class="btn secondary" href="#registry">検証記録</a>
+        <a class="btn secondary" href="https://www.linkedin.com/in/kannseiyou/" target="_blank" rel="noreferrer">職務経歴書についてのお問い合わせ</a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><span>© <span id="year"></span> 管 清陽</span><span>2026年12月更新 · <a href="../index.html" lang="en" hreflang="en">English</a> · GitHub Pages</span></footer>
+  <script src="../script.js"></script>
+</body>
+</html>
