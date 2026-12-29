@@ -1,49 +1,47 @@
-# 管清陽 個人主页
+# Qingyang Guan / 管 清陽 — Career Portfolio
 
-管清陽的求职向个人主页，面向 GitHub Pages。主站为 English first，面向日本的外企 / 面向日本市场的全球公司。当前版本采用 evidence-led portfolio 结构，重点展示 AI Platform / Agent Systems Engineering 方向。
+Dependency-free, bilingual portfolio for GitHub Pages. The homepage connects business requirements, architecture, implementation and technical leadership. Detailed evidence lives on the DevCrew case page.
 
-## 文件结构
+## Pages
 
-- `index.html`: 页面内容和结构
-- `styles.css`: 视觉样式和响应式布局
-- `script.js`: 年份和占位链接处理
-- `assets/hero.png`: 首页视觉图
-- `assets/favicon.svg`: 站点图标
+- `/` — English career overview and three representative cases.
+- `/ja/` — Japanese career overview.
+- `/cases/devcrew/` — English engineering case: problem, contribution, decisions, experiments, results and remaining work.
+- `/ja/cases/devcrew/` — Japanese engineering case.
+- `/assets/devcrew-architecture.html?lang=en` (or `ja`) — existing bilingual architecture simulation, adapted for embedding and mobile display.
 
-## 下一轮建议补充
+`styles.css` and `script.js` are shared. Existing styles are retained; career and case-page styles are appended with dedicated classes. No framework, external font, package installation, analytics or build step is required.
 
-1. 把 `Guan21` 替换成你希望公开使用的姓名或昵称。
-2. 为 DevCrew 补 ADR、架构图和测试证据索引。
-3. 将 MyAgent / chat_prompt_tool 补成可公开或可面试展示的 AI Application proof。
-4. 为 QiitaAIDemo 补截图、示例输出和一次端到端运行记录。
-5. 按求职方向继续补日文版内容。
+## Source and claim boundaries
 
-## 内容结构
+Professional positioning and anonymized enterprise work preserve the career updates merged in PRs #2 and #3. The homepage covers enterprise AI platform leadership, workflow integration and independent DevCrew engineering. No internal client names, implementation diagrams, usage figures or business metrics are added. Selected AWS credentials remain SAP, DOP and Security Specialty as listed in the existing career profile; no new validity or expiry assertions are made.
 
-当前页面已经调整为证据链型求职主页，2026-10-26 更新主线为可靠、可审查、可放心使用的 AI 工程，重点展示：
+DevCrew material is sourced from public documents in `Guan21/devcrew-private` (the repository was publicly accessible when checked; the name itself does not determine visibility):
 
-- AI Platform / Agent Systems Engineer 定位
-- DevCrew 的 Engineering Control Plane 定位，以及架构、安全、验证交付、模型理解、产品判断五项当前重点
-- Proof Snapshot 与 Evidence Registry
-- DevCrew / cc-orca 旗舰公开案例
-- 脱敏 Cloud AI Platform Architecture 案例
-- AI Application & Workflow Architecture 作为下一阶段补强方向
-- Supporting Evidence: Claude Code 日语架构写作、QiitaAIDemo、MyAgent / chat_prompt_tool 候选项目
-- 倒序 Career Timeline
-- AWS 资格、JLPT N1、GitHub PR 与公开仓库证据
+- [Project overview](https://github.com/Guan21/devcrew-private)
+- [Architecture article](https://github.com/Guan21/devcrew-private/blob/main/docs/devcrew/introducing-devcrew.md)
+- [Recorded engineering case](https://github.com/Guan21/devcrew-private/blob/main/docs/devcrew/case-study.md)
+- [Roadmap and acceptance scope](https://github.com/Guan21/devcrew-private/blob/main/docs/devcrew/roadmap.md)
+- [Original architecture animation](https://github.com/Guan21/devcrew-private/blob/main/docs/devcrew/architecture.html)
 
-## 本轮来源与表述边界
+The animation is a target-architecture concept simulation, not a product recording or released-feature claim. The original seven stages and bilingual content are retained. The hosted copy adds responsive mobile layers, query-selected language, keyboard focus preservation, a no-external-resource CSP and parent-frame height reporting. It does not autoplay and contains no audio. The preview PNG is a browser screenshot of this simulation.
 
-- 五项近期变化来自用户 2026-10-26 提供的说明。蒸馏、量化、Teacher/Student、评分、数据与硬件探索标为学习研究，没有训练完成或模型质量指标声明。
-- 八个精选 PR：#94、#95、#96、#98、#114、#118、#127、#149。它们均合并到 Guan21/cc-orca fork 的 company-work 分支；不表示合并到上游 stablyai/orca。
-- 71 → 0 是 #95 记录的历史静态 forbidden-endpoint baseline 条目数变化，不是请求次数、唯一域名数量或全局零外联证明。
-- #149 的 84 项 focused tests 来自 PR 验证记录，范围是离线事实模型；没有声明本次重跑了 DevCrew 测试。
-- #127 的代码与构建验证和已安装 Windows 验收分开表述；PR 记录的 installed retest 当时被阻塞。
-- #176、#178 的身份、授权与撤销机制，#184 的跨平台 readiness，以及 #185 的 V2 产品方向与 #195 的 promptfoo PoC 都链接为开放设计/验证任务，不作为投产结果。
-- 已核对上述 PR/issue 的 GitHub 公开记录。主页更新通过静态页面、锚点、响应式截图和发布后 HTTP 检查验证。
+Recorded experiments distinguish earlier-revision successes from the final `e3c34` candidate. That final candidate recorded failure/reopen, revocation, cancellation, isolation and cleanup, with 320 relevant regression tests reported. Full success failed; success reopen and real late completion were not run at that revision. These experiments were not rerun for the portfolio.
 
-后续建议补充简历 PDF、项目截图、Demo 视频或公开邮箱。
+The December 7, 2026 owner decision accepted Item 3 only within a bounded personal/local offline scope using earlier-revision success evidence. The roadmap's 4/12 is a dated acceptance record, not a current completion percentage or product-release claim. Shared team services, authorization, cross-project behavior and final release validation remain outside the stated acceptance.
 
-## 存档
+Earlier `cc-orca` PRs remain available in the case page as historical fork records. They are not presented as upstream merges. The 71-to-0 endpoint metric counts historical static baseline entries, not observed requests or unique domains. DevCrew credits its MIT-licensed Orca desktop foundation.
 
-方案 B 改版前的线上版本对应 commit `1bc437d`，并已打 tag：`archive-before-evidence-chain-2026-10-12`。
+## Verification
+
+Use any static HTTP server at the repository root, then check both languages, both case pages, local links, fragments and the embedded animation. Browser verification covers 320, 390, 900 and 1440 pixel widths, image/iframe loading, duplicate IDs, runtime errors and horizontal overflow. Animation checks cover step navigation, play/pause/reset, language, reduced motion and absence of external requests.
+
+## Archives
+
+- `1bc437d`: before the evidence-chain redesign; tag `archive-before-evidence-chain-2026-10-12`.
+- `7b361ec`: before the reliability-focused update; tag `archive-before-reliability-update-2026-10-26`.
+- `2f906af`: bilingual Tech Lead portfolio before the concise homepage/case split; tag `archive-before-career-case-refresh-2f906af`.
+
+## Next Useful Evidence
+
+Add a real product recording when one is ready, preserving its revision and scenario scope. Update enterprise outcome examples only with disclosure-approved material. Keep research plans separate from demonstrated delivery, and maintain both languages together.

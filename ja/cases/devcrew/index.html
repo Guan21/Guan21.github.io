@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevCrew — 実行と証拠を結び付ける | 管 清陽</title>
+  <meta name="description" content="DevCrewの設計と検証記録。実際のエージェント実行の紐付け、SQLiteへの保存・再読込、権限取消・キャンセルを、リビジョンごとの結果と制約に分けて紹介します。">
+  <meta name="theme-color" content="#10100f">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="DevCrew — 実行と証拠を結び付ける | 管 清陽">
+  <meta property="og:description" content="判断と実行を分けるEngineering Control Plane。設計、実験、限定受入の範囲を公開記録とともに紹介。">
+  <meta property="og:url" content="https://guan21.github.io/ja/cases/devcrew/">
+  <meta property="og:image" content="https://guan21.github.io/assets/devcrew-architecture-preview.png">
+  <link rel="canonical" href="https://guan21.github.io/ja/cases/devcrew/">
+  <link rel="alternate" hreflang="ja" href="https://guan21.github.io/ja/cases/devcrew/">
+  <link rel="alternate" hreflang="en" href="https://guan21.github.io/cases/devcrew/">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body class="case-page">
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="topbar">
+    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">G</span><span>管 清陽</span></a>
+    <nav class="nav" aria-label="メインナビゲーション"><a href="../../#platform">主な実績</a><a href="#architecture">設計</a><a href="#evidence">検証記録</a><a href="#sources">出典</a></nav>
+    <a class="language-link" href="../../../cases/devcrew/" lang="en" hreflang="en">EN</a>
+  </header>
+  <main id="main">
+    <section class="case-hero" id="top" aria-labelledby="case-title">
+      <p class="case-kicker">個人開発 / Engineering Control Plane</p>
+      <h1 id="case-title">DevCrew<br>実行と証拠を結び付ける。</h1>
+      <p class="case-summary">AIエージェントが「完了した」と伝えることと、正しいタスクの成果を検証できることは別です。誰の、どの試行が、何を実行し、どこまで確認できたのか。DevCrewでは、その判断を支える状態管理と実行境界を設計・検証しています。</p>
+      <dl class="case-facts">
+        <div><dt>担当</dt><dd>個人開発として設計・実装・検証記録を担当</dd></div>
+        <div><dt>基盤</dt><dd>MITライセンスの<a href="https://github.com/stablyai/orca" target="_blank" rel="noreferrer">Orca（stablyai/orca）</a>を基盤とするデスクトップ開発</dd></div>
+        <div><dt>検証環境</dt><dd>ソースビルドのElectron開発ランタイム / 個人ローカル・オフライン / SQLite</dd></div>
+        <div><dt>状態</dt><dd>2026年12月7日時点：Phase 2の12項目中4項目を受入。対象ごとの限定受入であり、本番リリースではありません。</dd></div>
+      </dl>
+      <p class="scope-note">このページは既存の公開資料と検証記録を整理したものです。掲載時に実験や回帰テストを再実行したものではありません。</p>
+    </section>
+
+    <div class="case-layout">
+      <nav class="case-toc" aria-label="ケーススタディの目次">
+        <a href="#challenge">課題と担当</a>
+        <a href="#architecture">設計とアニメーション</a>
+        <a href="#decisions">主要な判断</a>
+        <a href="#evidence">検証結果</a>
+        <a href="#scope">受入範囲と残課題</a>
+        <a href="#sources">公開資料・出典</a>
+      </nav>
+      <div class="case-content">
+        <section class="case-section" id="challenge" aria-labelledby="challenge-heading">
+          <p class="case-kicker">01 / Problem &amp; contribution</p>
+          <h2 id="challenge-heading">もっともらしい出力を、別の試行の成果にしない。</h2>
+          <p>複数のタスク、リポジトリ、セッションが並行すると、結果の取り違えや古い非同期結果の混入が起こり得ます。ファイルをworktreeで分離しても、実行権限やタスクの受入条件まで保証できるわけではありません。</p>
+          <p>検証の中心は、実際のエージェント実行を正しいProject・Run・Task・Agentの試行に紐付け、結果を保存し、再起動後も同じ証拠を読み戻せるかという課題です。権限取消やキャンセルの後にも、既存の結果と他の試行を保護する必要があります。</p>
+          <p>Orcaを基盤に、Activity Graph、Project Map、Change Impact、外部通信制御、実行証拠モデルを開発してきました。本事例では、実行の識別・永続化・取消境界に焦点を当てています。基盤の貢献は上流Orcaに帰属し、自身のforkでの変更と区別しています。</p>
+        </section>
+
+        <section class="case-section" id="architecture" aria-labelledby="architecture-heading">
+          <p class="case-kicker">02 / Target architecture</p>
+          <h2 id="architecture-heading">判断を管理する層と、実行する層を分ける。</h2>
+          <p>デスクトップを人との協働窓口とし、Control Planeが目標・タスク・依存関係・受入判断を管理。共有状態で識別子と関連を保持し、Harnessがコンテキスト・権限・隔離・検証を定義します。Agent Runtimeが実作業を担い、外部連携が観測可能な結果を返す構成を目指しています。</p>
+          <p class="scope-note" id="animation-note">以下は<strong>目標アーキテクチャを説明する概念シミュレーション</strong>です。稼働製品の操作録画や、全構成要素の実装・実連携を示すデモではありません。</p>
+          <iframe class="animation-frame" src="../../../assets/devcrew-architecture.html?lang=ja" sandbox="allow-scripts" loading="lazy" title="DevCrewの目標アーキテクチャ：計画・実行・検証・受入の概念アニメーション" aria-describedby="animation-note" width="1120" height="760"></iframe>
+          <p class="inline-links"><a class="text-link" href="../../../assets/devcrew-architecture.html?lang=ja" target="_blank" rel="noreferrer">アーキテクチャ・アニメーションを単独で開く ↗</a></p>
+        </section>
+
+        <section class="case-section" id="decisions" aria-labelledby="decisions-heading">
+          <p class="case-kicker">03 / Engineering decisions</p>
+          <h2 id="decisions-heading">結果より先に、帰属と権限を確かめる。</h2>
+          <ol class="decision-list">
+            <li><h3>実行試行とプロバイダーのthread・turnを結ぶ</h3><p>Project・Run・Task・Agentの試行を、その試行が所有するプロバイダーのthread・turnに紐付けます。出力文が一致しているだけでは、正しい試行の実行や実際のツール呼び出しの証明にしません。</p></li>
+            <li><h3>保存された結果を別の観測経路で照合する</h3><p>実際のランタイムの終端イベントをSQLiteに保存し、UI・preloadの観測と読み取り専用DBの証拠を照合。再起動後の再読込を別シナリオとして扱い、画面に表示されたことだけで永続化の成功を判断しません。</p></li>
+            <li><h3>取消とキャンセルを実行境界に含める</h3><p>独立した試行で権限取消、キャンセル、プロバイダー失敗、試行間の隔離、後処理を検証。最終候補で未実施だった実際の遅延終端イベントの隔離は、確認済みの結果から分けて残します。</p></li>
+            <li><h3>完了報告、検証、受入を別の事実として残す</h3><p>Agentの主張、プロバイダーの終端、保存結果、テスト結果、Ownerの受入判断を区別します。失敗時には修正・再計画につなぎ、権限が尽きた場合には実行を停止する設計です。</p></li>
+          </ol>
+        </section>
+
+        <section class="case-section" id="evidence" aria-labelledby="evidence-heading">
+          <p class="case-kicker">04 / Revision-scoped evidence</p>
+          <h2 id="evidence-heading">成功、失敗、未実施をリビジョンごとに残す。</h2>
+          <p>ローカルモデルプロバイダーの実際のイベントを使用した、限定環境での記録です。以前のリビジョンの成功を、最終候補の成功へ読み替えていません。</p>
+          <table class="evidence-table">
+            <caption>既存の検証報告とOwner判断の要約</caption>
+            <thead><tr><th scope="col">対象</th><th scope="col">記録された結果</th><th scope="col">制約・未確認</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="https://github.com/Guan21/devcrew-private/issues/25#issuecomment-7467107847" target="_blank" rel="noreferrer"><code>92141935</code><br>過去候補</a></th><td>実際の成功結果と、同一結果の再読込を記録。</td><td>後処理に関する指摘を保持。最終候補の成功証拠ではありません。</td></tr>
+              <tr><th scope="row"><a href="https://github.com/Guan21/devcrew-private/issues/25#issuecomment-7473972382" target="_blank" rel="noreferrer"><code>f0baca</code><br>訂正記録</a></th><td>通常のモデル応答と、同一結果の再読込を記録。</td><td>テキストの一致は実ツール呼び出しの証明にならず、ツール呼び出し失敗を保持。</td></tr>
+              <tr><th scope="row"><a href="https://github.com/Guan21/devcrew-private/issues/25#issuecomment-7481566425" target="_blank" rel="noreferrer"><code>e3c34</code><br>最終候補</a></th><td>実際の失敗結果と再読込、権限取消、キャンセル、試行間の隔離、後処理を観測。報告上、対象回帰テスト320件が成功。</td><td><strong>完全な成功シナリオは失敗。</strong>成功結果の再読込と、実際の遅延終端イベントの隔離は未実施。320件は出典の報告値であり、今回再実行していません。</td></tr>
+              <tr><th scope="row"><a href="https://github.com/Guan21/devcrew-private/issues/12#issuecomment-7482476114" target="_blank" rel="noreferrer">2026年12月7日<br>Owner判断</a></th><td>第3項目を個人ローカル・オフライン限定で受入。過去リビジョンの成功証拠を採用し、残存シナリオを延期。</td><td>スコープを限定した判断です。新たなテスト成功、最終候補の成功、本番リリースを意味しません。</td></tr>
+            </tbody>
+          </table>
+          <p class="scope-note">回帰テストの成功は、同じリビジョンでの実際の製品シナリオの成功に代わるものではありません。第3項目のインストール済みアプリでの受入、プロバイダー間の実継続、Phase 2全体の完了も主張していません。</p>
+        </section>
+
+        <section class="case-section" id="scope" aria-labelledby="scope-heading">
+          <p class="case-kicker">05 / Acceptance &amp; lessons</p>
+          <h2 id="scope-heading">限定受入の意味と、残る課題。</h2>
+          <p>2026年12月7日のロードマップでは、固定されたPhase 2の12項目中4項目（1・2・3・11）が受入済みです。第3項目は個人ローカル・オフライン、第11項目のコンテキスト契約・エクスポートもオフラインに限定されています。</p>
+          <p>第3項目では、最終候補での成功・再読込と、実際の遅延終端イベントの隔離が未確認です。オフラインechoツール呼び出しの成功はOwner判断で限定スコープから除外されましたが、元の失敗・未実施の記録は保持されています。</p>
+          <p>ソース認可、実データによる横断E2E、チーム共有永続化、サーバー側の権限管理、イベント再生・復旧、複数クライアントの再接続、横断影響分析は未完です。最終SHAでの統合・セキュリティ・リリース受入も残っています。</p>
+          <p>この実験で重視したのは、別の人が判断を再検討できる記録を残すことです。識別子、権限、永続化、否定系の結果を一緒に扱う設計は、企業向けAI基盤でも重要な判断材料になります。</p>
+          <p class="inline-links"><a class="text-link" href="https://github.com/Guan21/devcrew-private/blob/main/docs/devcrew/roadmap.md" target="_blank" rel="noreferrer">スコープ別のロードマップ ↗</a></p>
+        </section>
+
+        <section class="case-section" id="sources" aria-labelledby="sources-heading">
+          <p class="case-kicker">06 / Sources</p>
+          <h2 id="sources-heading">公開資料・一次記録</h2>
+          <p>現在の独立したDevCrewの公開資料と、開発初期のOrca forkの履歴を区別して参照しています。リビジョンごとの一次コメントは上の検証表から確認できます。</p>
+          <ul class="evidence-links">
+            <li><a href="https://github.com/Guan21/devcrew-private/blob/main/README.md" target="_blank" rel="noreferrer">DevCrew README・目標アーキテクチャ</a></li>
+            <li><a href="https://github.com/Guan21/devcrew-private/blob/main/docs/devcrew/case-study.md" target="_blank" rel="noreferrer">ケーススタディ：実験方法・結果・制約</a></li>
+            <li><a href="https://github.com/Guan21/devcrew-private/blob/main/docs/devcrew/introducing-devcrew.md" target="_blank" rel="noreferrer">Introducing DevCrew：設計の背景</a></li>
+            <li><a href="https://github.com/Guan21/devcrew-private/blob/main/docs/devcrew/roadmap.md" target="_blank" rel="noreferrer">ロードマップ：当初の12項目と受入状態</a></li>
+            <li><a href="https://github.com/Guan21/devcrew-private/issues/12#issuecomment-6981151638" target="_blank" rel="noreferrer">Phase 2の当初固定スコープ</a></li>
+            <li><a href="https://github.com/Guan21/devcrew-private/issues/12#issuecomment-7165394524" target="_blank" rel="noreferrer">第11項目：オフライン限定の受入</a></li>
+            <li><a href="https://github.com/stablyai/orca" target="_blank" rel="noreferrer">上流Orca（MITライセンス）</a></li>
+            <li><a href="https://github.com/Guan21/cc-orca/tree/company-work" target="_blank" rel="noreferrer">歴史的な開発基盤：自身のcc-orca fork</a></li>
+          </ul>
+          <p class="inline-links"><a class="text-link" href="../../#flagship">← 職務・開発実績に戻る</a><a class="text-link" href="https://www.linkedin.com/in/kannseiyou/" target="_blank" rel="noreferrer">LinkedIn ↗</a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>© <span id="year"></span> 管 清陽</span><span>2026年12月の公開記録に基づく · <a href="../../../cases/devcrew/" lang="en" hreflang="en">English</a></span></footer>
+  <script src="../../../script.js"></script>
+</body>
+</html>
